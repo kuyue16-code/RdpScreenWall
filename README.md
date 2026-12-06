@@ -4,7 +4,7 @@
 
 程序使用 Windows 自带的远程桌面 ActiveX 控件（`mstscax.dll`）承载会话，不依赖外部 RDP 客户端。
 
-> **当前版本：v1.4.15**　·　[更新日志](CHANGELOG.md)　·　[软件描述](DESCRIPTION.md)　·　[版本文件](VERSION)
+> **当前版本：v1.4.16**　·　[更新日志](CHANGELOG.md)　·　[软件描述](DESCRIPTION.md)　·　[版本文件](VERSION)
 >
 > GitHub 仓库：https://github.com/kuyue16-code/RdpScreenWall　·　下载：[Releases](https://github.com/kuyue16-code/RdpScreenWall/releases)
 

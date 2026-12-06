@@ -142,16 +142,19 @@ namespace RdpScreenWall
         public Func<RdpProfile, TileState> StateProvider { get; set; }
         public Func<RdpProfile, string> ErrorProvider { get; set; }
 
-        protected override CreateParams CreateParams
+        private const int WM_ERASEBKGND = 0x0014;
+
+        protected override void WndProc(ref Message m)
         {
-            get
+            // OwnerDraw 模式下每一项都会自己填充背景；阻止 ListBox 先擦除背景，
+            // 可显著减少切换选中/悬停时其它项文字闪烁（比 WS_EX_COMPOSITED 安全，
+            // 后者在部分机器上会导致“创建窗口句柄时出错”）。
+            if (m.Msg == WM_ERASEBKGND)
             {
-                var cp = base.CreateParams;
-                // 原生 ListBox 的 owner-draw 重绘会闪烁，用 WS_EX_COMPOSITED 让整个
-                // 控件双缓冲合成，切换选中/悬停时其它项文字不再闪动。
-                cp.ExStyle |= 0x02000000; // WS_EX_COMPOSITED
-                return cp;
+                m.Result = new IntPtr(1);
+                return;
             }
+            base.WndProc(ref m);
         }
 
         protected override void OnHandleCreated(EventArgs e)

@@ -1,7 +1,7 @@
 # RDP 屏幕墙 · 软件描述
 
 - **软件名称**：RDP 屏幕墙（RDP Screen Wall）
-- **当前版本**：1.4.15
+- **当前版本**：1.4.16
 - **运行平台**：Windows 10 / Windows 11
 - **技术栈**：C# / .NET Framework 4.8 / WinForms / Windows Remote Desktop ActiveX（`mstscax.dll`）
 
@@ -121,7 +121,7 @@ WinForms UI
 
 ## 七、版本管理
 
-- 当前版本：`1.4.15`
+- 当前版本：`1.4.16`
 - 版本号文件：[VERSION](VERSION)
 - 更新日志：[CHANGELOG.md](CHANGELOG.md)
 - 使用说明：[README.md](README.md)
