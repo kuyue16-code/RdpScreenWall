@@ -151,6 +151,15 @@ namespace RdpScreenWall
             // 后者在部分机器上会导致“创建窗口句柄时出错”）。
             if (m.Msg == WM_ERASEBKGND)
             {
+                // 阻止默认白色擦除，改用列表背景色填充，避免尺寸变化后出现白块，
+                // 同时减少“擦背景→画字”造成的闪烁。
+                try
+                {
+                    using (var g = Graphics.FromHdc(m.WParam))
+                    using (var brush = new SolidBrush(BackColor))
+                        g.FillRectangle(brush, ClientRectangle);
+                }
+                catch { }
                 m.Result = new IntPtr(1);
                 return;
             }

@@ -467,8 +467,14 @@ namespace RdpScreenWall
             {
                 footer.SetBounds(0, sideH - 88, _sidebar.Width, 88);
                 LayoutSidebarFooter(footer);
+                // 窗口放大/缩小时底栏位置变化，确保它盖在列表之上并整体重绘，
+                // 否则会残留旧位置的按钮“重影”。
+                footer.BringToFront();
+                footer.Invalidate(true);
             }
             if (list != null) list.SetBounds(0, 164, _sidebar.Width - 1, Math.Max(0, sideH - 164 - 88));
+            // 强制重绘整个侧栏，擦掉尺寸变化后留在原位置的旧控件像素。
+            _sidebar.Invalidate(true);
 
             int toolbarH = 76;
             _toolbar.SetBounds(0, 0, _right.Width, toolbarH);
